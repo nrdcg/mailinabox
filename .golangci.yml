@@ -6,7 +6,9 @@ formatters:
     - gofumpt
   settings:
     gofumpt:
-      extra-rules: true
+      extra:
+        group-params: true
+        clothe-returns: true
 
 linters:
   default: all
@@ -16,9 +18,11 @@ linters:
     - err113
     - exhaustive
     - exhaustruct
+    - exhaustruct_v5
     - forcetypeassert
     - lll
     - mnd
+    - gomodguard
     - nilnil
     - nlreturn
     - noinlineerr
@@ -92,6 +96,7 @@ linters:
       - linters:
           - funlen
           - gosec
+          - goconst
         path: .*_test.go
       - linters:
           - unparam
